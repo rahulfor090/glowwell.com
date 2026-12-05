@@ -1,0 +1,8 @@
+# Secure uploads directory by denying access to execution of script files
+<FilesMatch "\.(php|php5|phtml|php4|php3|php6|php7|php8|phps|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent script handlers from running
+RemoveHandler .php .phtml .php3 .php4 .php5 .php6 .php7 .php8
+RemoveType .php .phtml .php3 .php4 .php5 .php6 .php7 .php8
